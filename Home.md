@@ -69,87 +69,159 @@ opcode rs    rt   rd     sa function
 
 处理器需要实现的指令包括除 4 条非对齐指令外的所有 MIPS I 指令以及 MIPS32 中的 ERET 指令，有 14 条算术运算指令、8 条逻辑运算指令，6 条移位指令、8 条分支跳转指令、4 条数据移动指令、2 条自陷指令、12 条访存指令、3 条特权指令，共计 57 条。下面分类给出各部分指令的简要功能介绍。
 
+
 算术运算指令
+
 指令名称格式 指令功能简述 
+
 ADD rd, rs, rt 加（可产生溢出例外）
+
 ADDI rt, rs, immediate 加立即数（可产生溢出例外）
+
 ADDU rd, rs, rt 加（不产生溢出例外）
+
 ADDIU rt, rs, immeidate 加立即数（不产生溢出例外）
+
 SUB rd. rs, rt 减（可产生溢出例外）
+
 SUBU rd, rs, rt 减（不产生溢出例外）
+
 SLT rd, rs, rt 有符号小于置 1
+
 SLTI rt, rs, immediate 有符号小于立即数设置 1
+
 SLTU rd, rs, rt 无符号小于设置 1
+
 SLTIU rt, rs, immediate 无符号小于立即数[1]设置 1
+
 DIV rs, rt 有符号字除
+
 DIVU rs,rt 无符号字除
+
 MULT rs, rt 有符号字乘
+
 MULTU rs, rt 无符号字乘
 
+
 逻辑运算指令
+
 指令名称格式 指令功能简述 
+
 AND rd, rs, rt 位与
+
 ANDI rt, rs, immediate 立即数位与
+
 LUI rt,immediate 寄存器高半部分置立即数
+
 NOR rd, rs, rt 位或非
+
 OR rd, rs, rt 位或
+
 ORI rt, rs, immediate 立即数位或
+
 XOR rd, rs, rt 位异或
+
 XORI rt, rs, immediate 立即数位异或
+
 
 请注意虽然是无符号比较，但是立即数仍是进行有符号扩展。
 
 
 移位指令
+
 指令名称格式 指令功能简述 
+
 SLL rd, rt, sa 立即数逻辑左移
+
 SLLV rd, rt, rs 变量逻辑左移
+
 SRA rd, rt, sa 立即数算术右移
+
 SRAV rd, rt, rs 变量算术右移
+
 SRL rd, rt, sa 立即数逻辑右移
+
 SRLV rd, rt, rs 变量逻辑右移
 
+
 分支跳转指令
+
 指令名称格式 指令功能简述 
+
 BEQ rs, rt, offset 相等转移
+
 BNE rs, rt, offset 不等转移
+
 BGEZ rs, offset 大于等于 0 转移
+
 BGTZ rs, offset 大于 0 转移
+
 BLEZ rs, offset 小于等于 0 转移
+
 BLTZ rs, offset 小于 0 转移
+
 BLTZAL rs, offset 小于 0 调用子程序并保存返回地址
+
 BGEZAL rs, offset 大于等于 0 调用子程序并保存返回地址
+
 J target 无条件直接跳转
+
 JAL target 无条件直接跳转至子程序并保存返回地址
+
 JR rs 无条件寄存器跳转
+
 JALR rd, rs 无条件寄存器跳转至子程序并保存返回地址下
+
 
 数据移动指令
 
 指令名称格式 指令功能简述 
+
 MFHI rd HI 寄存器至通用寄存器
+
 MFLO rd LO 寄存器至通用寄存器
+
 MTHI rs 通用寄存器至 HI 寄存器
+
 MTLO rs 通用寄存器至 LO 寄存器
 
+
 自陷指令
+
 指令名称格式 指令功能简述 
+
 BREAK 断点
+
 SYSCALL 系统调用
 
+
 访存指令
+
 指令名称格式 指令功能简述 
+
 LB rt, offset(base) 取字节有符号扩展
+
 LBU rt, offset(base) 取字节无符号扩展
+
 LH rt, offset(base) 取半字有符号扩展
+
 LHU rt, offset(base) 取半字无符号扩展
+
 LW rt, offset(base) 取字
+
 SB rt, offset(base) 存字节
+
 SH rt, offset(base) 存半字
+
 SW rt, offset(base) 存字
 
+
 自陷指令
+
 指令名称格式 指令功能简述 
+
 ERET 例外处理返回
+
 MFC0 读 CP0 寄存器值至通用寄存器
+
 MTC0 通用寄存器值写入 CP0 寄存器
